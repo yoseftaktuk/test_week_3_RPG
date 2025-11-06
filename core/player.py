@@ -22,7 +22,8 @@ class Player(Iplayer):
         self.profession = profession_list[random.randint(0,1)]
         self.set_power()
     def speak(self):
-        print(f'{self.name} got an attack\n')
+        print(f'{self.name} got an attack\n'
+              f'His amount of life is {self.hp}')
 
     def attack(self,player, monster):
         attack = self.roll_dice(20) + player.speed

@@ -17,7 +17,11 @@ class Game:
         Io().start_manu()
         self.battle()
     def show_manu(self):
-        Io.show_manu()
+        user_input = Io.show_manu()
+        if user_input == 'b':
+            return True
+        else:
+            return False
     def create_player(self):
         player = Player('yosef')
         return player
@@ -38,10 +42,13 @@ class Game:
         else:
             attack_list = [self.player, self.monster]
         while not self.victory_check():
-            self.show_manu()
-            attack_list[0].attack(self.player,self.monster)
-            attack_list[1].speak()
-            attack_list[0], attack_list[1] = attack_list[1], attack_list[0]
+            user_input =  self.show_manu()
+            if user_input:
+                attack_list[0].attack(self.player,self.monster)
+                attack_list[1].speak()
+                attack_list[0], attack_list[1] = attack_list[1], attack_list[0]
+            else:
+                break
         print(self.victory_check())
     @staticmethod
     def roll_dice(sides):
@@ -56,7 +63,3 @@ class Game:
         elif self.player.hp <= 0:
             return 'monster won'
         return False
-c = Goblin('dd')
-
-a = Game()
-a.start()

@@ -15,7 +15,8 @@ class Orc(Player):
         self.armor_rating = random.randint(2,8)
         self.weapon = weapon[random.randint(0,2)]
     def speak(self):
-        print(f'the {self.type} {self.name} is Angry!')
+        print(f'the {self.type} {self.name} is Angry!\n'
+              f'is amount of life is {self.hp}')
 
     def attack(self,player,monster):
         roll = self.roll_dice(20) + monster.speed

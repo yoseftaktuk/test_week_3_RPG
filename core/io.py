@@ -16,5 +16,5 @@ class Io:
             if user_input == 'b':
                 break
             elif user_input == 'e':
-                return False
-        return True
+                return 'e'
+        return 'b'
