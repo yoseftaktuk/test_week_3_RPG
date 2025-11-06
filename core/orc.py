@@ -24,7 +24,7 @@ class Orc(Player):
         if roll > monster.armor_rating:
             monster_roll = self.roll_dice(6)
             damage =  monster_roll + monster.power
-            monster.hp -= damage
+            player.hp -= damage
             return True
         return False
     
