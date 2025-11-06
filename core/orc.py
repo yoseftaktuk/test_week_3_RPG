@@ -14,6 +14,7 @@ class Orc(Player):
         self.power = random.randint(10, 15)
         self.armor_rating = random.randint(2,8)
         self.weapon = weapon[random.randint(0,2)]
+        self.hp = 50
     def speak(self):
         print(f'the {self.type} {self.name} is Angry!\n'
               f'is amount of life is {self.hp}')

@@ -10,7 +10,7 @@ class Goblin(Orc):
         self.speed = random.randint(5, 10)
         self.power = random.randint(5, 10)
         self.armor_rating = 1
-
+        self.hp = 20
     def speak(self):
         print(f'The {self.type} {self.name} is Angry!')
 
